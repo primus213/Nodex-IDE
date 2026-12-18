@@ -63,7 +63,7 @@ object SyntaxHighlighter {
         language: String,
         palette: SyntaxPalette,
         searchQuery: String = "",
-        highlightBg: Color = Color(0x33424952)
+        highlightBg: Color = Color(0x446A9FB5)
     ): AnnotatedString {
         return buildAnnotatedString {
             append(code)

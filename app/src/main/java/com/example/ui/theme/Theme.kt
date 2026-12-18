@@ -19,10 +19,10 @@ enum class NodexThemeMode {
 }
 
 data class CustomThemeConfig(
-    val primaryHex: Long = 0xFF363D47,
-    val secondaryHex: Long = 0xFF2D333C,
-    val backgroundHex: Long = 0xFF030406,
-    val surfaceHex: Long = 0xFF06080B,
+    val primaryHex: Long = 0xFF6A9FB5,
+    val secondaryHex: Long = 0xFF747BB8,
+    val backgroundHex: Long = 0xFF141820,
+    val surfaceHex: Long = 0xFF1B202B,
     val isDark: Boolean = true
 )
 
@@ -38,32 +38,32 @@ val NodexShapes = Shapes(
 )
 
 private val DarkObsidianScheme = darkColorScheme(
-    primary = Color(0xFF363D47),
-    onPrimary = Color(0xFF838B96),
-    primaryContainer = Color(0xFF181C23),
-    onPrimaryContainer = Color(0xFF6F7782),
-    secondary = Color(0xFF2D333C),
-    onSecondary = Color(0xFF7D8590),
-    secondaryContainer = Color(0xFF14181F),
-    onSecondaryContainer = Color(0xFF6A727D),
-    tertiary = Color(0xFF32343E),
-    onTertiary = Color(0xFF7B828D),
-    tertiaryContainer = Color(0xFF171921),
-    onTertiaryContainer = Color(0xFF6A707B),
+    primary = NodexCyan,
+    onPrimary = Color(0xFF0E181E),
+    primaryContainer = Color(0xFF233742),
+    onPrimaryContainer = Color(0xFFC2D7E0),
+    secondary = NodexCobalt,
+    onSecondary = Color(0xFF0F1622),
+    secondaryContainer = Color(0xFF253247),
+    onSecondaryContainer = Color(0xFFC4D1E6),
+    tertiary = NodexViolet,
+    onTertiary = Color(0xFF151122),
+    tertiaryContainer = Color(0xFF2B2640),
+    onTertiaryContainer = Color(0xFFCCC6E3),
     background = ObsidianBg,
     onBackground = ObsidianTextPrimary,
     surface = ObsidianSurface,
     onSurface = ObsidianTextPrimary,
     surfaceVariant = ObsidianSurfaceElevated,
     onSurfaceVariant = ObsidianTextSecondary,
-    surfaceContainerLowest = Color(0xFF020304),
+    surfaceContainerLowest = Color(0xFF0F131A),
     surfaceContainerLow = ObsidianSurface,
     surfaceContainer = ObsidianSurfaceElevated,
     surfaceContainerHigh = ObsidianSurfaceBright,
     outline = ObsidianBorder,
-    outlineVariant = Color(0xFF11151C),
+    outlineVariant = Color(0xFF283142),
     error = NodexRose,
-    onError = Color(0xFF8C7B7E)
+    onError = Color(0xFF1C0C10)
 )
 
 private val AmoledScheme = DarkObsidianScheme.copy(
@@ -73,22 +73,22 @@ private val AmoledScheme = DarkObsidianScheme.copy(
     surfaceContainerLowest = Color.Black,
     surfaceContainerLow = AmoledSurface,
     surfaceContainer = AmoledSurfaceElevated,
-    surfaceContainerHigh = Color(0xFF0C0F14)
+    surfaceContainerHigh = Color(0xFF222938)
 )
 
 private val LightStudioScheme = lightColorScheme(
-    primary = Color(0xFF282C33),
-    onPrimary = Color(0xFF78808B),
-    primaryContainer = Color(0xFF2E323A),
-    onPrimaryContainer = Color(0xFF0E1014),
-    secondary = Color(0xFF2C3038),
-    onSecondary = Color(0xFF78808B),
-    secondaryContainer = Color(0xFF2B2F36),
-    onSecondaryContainer = Color(0xFF111419),
-    tertiary = Color(0xFF2E2D36),
-    onTertiary = Color(0xFF78808B),
-    tertiaryContainer = Color(0xFF2C2B33),
-    onTertiaryContainer = Color(0xFF111419),
+    primary = Color(0xFF3E6C80),
+    onPrimary = Color(0xFFE6ECF2),
+    primaryContainer = Color(0xFFB5C8D4),
+    onPrimaryContainer = Color(0xFF13242C),
+    secondary = Color(0xFF4A5380),
+    onSecondary = Color(0xFFE6E9F2),
+    secondaryContainer = Color(0xFFBEC5DB),
+    onSecondaryContainer = Color(0xFF191E33),
+    tertiary = Color(0xFF5D4E80),
+    onTertiary = Color(0xFFECE8F2),
+    tertiaryContainer = Color(0xFFC8C0DB),
+    onTertiaryContainer = Color(0xFF221B33),
     background = StudioLightBg,
     onBackground = StudioLightTextPrimary,
     surface = StudioLightSurface,
@@ -96,13 +96,13 @@ private val LightStudioScheme = lightColorScheme(
     surfaceVariant = StudioLightElevated,
     onSurfaceVariant = StudioLightTextSecondary,
     surfaceContainerLowest = StudioLightSurface,
-    surfaceContainerLow = Color(0xFF353940),
+    surfaceContainerLow = Color(0xFFD5DBE4),
     surfaceContainer = StudioLightElevated,
-    surfaceContainerHigh = Color(0xFF282C32),
+    surfaceContainerHigh = Color(0xFFB8C0CE),
     outline = StudioLightBorder,
-    outlineVariant = Color(0xFF24282E),
-    error = Color(0xFF4B2E33),
-    onError = Color(0xFF8C7B7E)
+    outlineVariant = Color(0xFFB8C0CE),
+    error = Color(0xFF9E3B4B),
+    onError = Color(0xFFF5E6E8)
 )
 
 @Composable

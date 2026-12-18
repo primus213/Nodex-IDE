@@ -30,6 +30,7 @@ data class CustomAiProviderConfig(
 
 data class NodexSettings(
     val dontShowWhatsAppSplash: Boolean = false,
+    val hasSeenTutorial: Boolean = false,
     val themeMode: NodexThemeMode = NodexThemeMode.DARK,
     val customTheme: CustomThemeConfig = CustomThemeConfig(),
     val editorFontSizeSp: Float = 13f,
@@ -51,6 +52,7 @@ data class NodexSettings(
 class PreferencesStore(private val context: Context) {
     private object Keys {
         val DONT_SHOW_WA_SPLASH = booleanPreferencesKey("dont_show_wa_splash")
+        val HAS_SEEN_TUTORIAL = booleanPreferencesKey("has_seen_tutorial")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val CUSTOM_PRIMARY = longPreferencesKey("custom_primary")
         val CUSTOM_SECONDARY = longPreferencesKey("custom_secondary")
@@ -85,12 +87,13 @@ class PreferencesStore(private val context: Context) {
         val recentRaw = prefs[Keys.RECENTS].orEmpty()
         NodexSettings(
             dontShowWhatsAppSplash = prefs[Keys.DONT_SHOW_WA_SPLASH] ?: false,
+            hasSeenTutorial = prefs[Keys.HAS_SEEN_TUTORIAL] ?: false,
             themeMode = mode,
             customTheme = CustomThemeConfig(
-                primaryHex = prefs[Keys.CUSTOM_PRIMARY] ?: 0xFF363D47,
-                secondaryHex = prefs[Keys.CUSTOM_SECONDARY] ?: 0xFF2D333C,
-                backgroundHex = prefs[Keys.CUSTOM_BG] ?: 0xFF030406,
-                surfaceHex = prefs[Keys.CUSTOM_SURFACE] ?: 0xFF06080B,
+                primaryHex = prefs[Keys.CUSTOM_PRIMARY] ?: 0xFF6A9FB5,
+                secondaryHex = prefs[Keys.CUSTOM_SECONDARY] ?: 0xFF747BB8,
+                backgroundHex = prefs[Keys.CUSTOM_BG] ?: 0xFF141820,
+                surfaceHex = prefs[Keys.CUSTOM_SURFACE] ?: 0xFF1B202B,
                 isDark = prefs[Keys.CUSTOM_IS_DARK] ?: true
             ),
             editorFontSizeSp = prefs[Keys.FONT_SIZE] ?: 13f,
@@ -121,6 +124,10 @@ class PreferencesStore(private val context: Context) {
 
     suspend fun setDontShowWhatsAppSplash(hide: Boolean) {
         context.nodexDataStore.edit { it[Keys.DONT_SHOW_WA_SPLASH] = hide }
+    }
+
+    suspend fun setTutorialSeen(seen: Boolean) {
+        context.nodexDataStore.edit { it[Keys.HAS_SEEN_TUTORIAL] = seen }
     }
 
     suspend fun setThemeMode(mode: NodexThemeMode) {

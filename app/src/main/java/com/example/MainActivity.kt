@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.NoteAlt
@@ -83,6 +84,7 @@ import com.example.ui.SettingsDialog
 import com.example.ui.SplashLogoScreen
 import com.example.ui.SplashWhatsAppScreen
 import com.example.ui.TerminalBuildExtensionsScreen
+import com.example.ui.TutorialCardsOverlay
 import com.example.ui.theme.NodexTheme
 import com.example.viewmodel.NodexViewModel
 import kotlinx.coroutines.launch
@@ -205,6 +207,7 @@ private fun NodexStudioApp(
     var selectedTab by remember { mutableIntStateOf(0) }
     var showCommandPalette by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
+    var showTutorial by remember(settings.hasSeenTutorial) { mutableStateOf(!settings.hasSeenTutorial) }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -295,6 +298,15 @@ private fun NodexStudioApp(
                     Spacer(Modifier.height(12.dp))
                     HorizontalDivider()
                     Spacer(Modifier.height(8.dp))
+                    NavigationDrawerItem(
+                        label = { Text("App Tutorial") },
+                        selected = false,
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            showTutorial = true
+                        },
+                        icon = { Icon(Icons.Rounded.HelpOutline, null) }
+                    )
                     NavigationDrawerItem(
                         label = { Text("Settings & About") },
                         selected = false,
@@ -454,6 +466,7 @@ private fun NodexStudioApp(
             onOpenFile = { viewModel.openFileInPane(it) },
             onSetSplit = { viewModel.setSplitMode(it) },
             onOpenSettings = { showSettingsDialog = true },
+            onOpenTutorial = { showTutorial = true },
             onSwitchTab = { selectedTab = it },
             onDismiss = { showCommandPalette = false }
         )
@@ -464,7 +477,20 @@ private fun NodexStudioApp(
             viewModel = viewModel,
             settings = settings,
             aiTestResult = customAiTestResult,
+            onOpenTutorial = {
+                showSettingsDialog = false
+                showTutorial = true
+            },
             onDismiss = { showSettingsDialog = false }
+        )
+    }
+
+    if (showTutorial) {
+        TutorialCardsOverlay(
+            onFinish = {
+                showTutorial = false
+                scope.launch { preferencesStore.setTutorialSeen(true) }
+            }
         )
     }
 }

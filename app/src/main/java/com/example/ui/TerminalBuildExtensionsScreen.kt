@@ -139,7 +139,7 @@ private fun TerminalPanel(
         Spacer(modifier = Modifier.height(6.dp))
 
         Surface(
-            color = Color(0xFF030406),
+            color = Color(0xFF10141C),
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -153,7 +153,7 @@ private fun TerminalPanel(
                         line.isError -> NodexRose
                         line.isCommand -> NodexCyan
                         line.isSystem -> NodexEmerald
-                        else -> Color(0xFF6B727D)
+                        else -> Color(0xFFCBD3E0)
                     }
                     Text(
                         text = line.text,
@@ -233,7 +233,7 @@ private fun BuildDashboardPanel(
         }
 
         Surface(
-            color = Color(0xFF030406),
+            color = Color(0xFF10141C),
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -243,7 +243,7 @@ private fun BuildDashboardPanel(
             ) {
                 if (state.logs.isEmpty()) {
                     item {
-                        Text("Tap 'Build Debug' to inspect syntax, resources, and compiler output.", color = Color(0xFF4B525C), fontFamily = JetBrainsMonoFontFamily, style = MaterialTheme.typography.bodySmall)
+                        Text("Tap 'Build Debug' to inspect syntax, resources, and compiler output.", color = Color(0xFF8C98AB), fontFamily = JetBrainsMonoFontFamily, style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 items(state.logs) { log ->
@@ -251,7 +251,7 @@ private fun BuildDashboardPanel(
                         "ERROR" -> NodexRose
                         "WARN" -> NodexAmber
                         "SUCCESS" -> NodexEmerald
-                        else -> Color(0xFF6B727D)
+                        else -> Color(0xFFCBD3E0)
                     }
                     Text(
                         "[${log.timestamp}] [${log.level}] ${log.message}",
@@ -326,9 +326,9 @@ private fun ExtensionsAndThemePanel(
                         )
                     }
                 }
-                Text("Custom Dim Surface Tone", style = MaterialTheme.typography.labelMedium)
+                Text("Custom Studio Tone", style = MaterialTheme.typography.labelMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    listOf(0xFF363D47L, 0xFF2D333CL, 0xFF33473EL, 0xFF4B4334L, 0xFF4F3439L, 0xFF433F4EL).forEach { hex ->
+                    listOf(0xFF6A9FB5L, 0xFF747BB8L, 0xFF589E82L, 0xFFC29553L, 0xFFC26575L, 0xFF8678B8L).forEach { hex ->
                         Box(
                             modifier = Modifier
                                 .size(48.dp)
@@ -342,7 +342,7 @@ private fun ExtensionsAndThemePanel(
                                             primaryHex = hex,
                                             secondaryHex = NodexViolet.value.toLong(),
                                             backgroundHex = selectedBg,
-                                            surfaceHex = 0xFF06080BL,
+                                            surfaceHex = 0xFF1B202BL,
                                             isDark = true
                                         )
                                     )

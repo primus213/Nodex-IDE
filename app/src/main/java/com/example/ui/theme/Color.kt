@@ -2,39 +2,39 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Core Muted Palette — Accent-Free & Dimmed by 75%
-val NodexCyan = Color(0xFF424952)
-val NodexCyanDim = Color(0xFF31373F)
-val NodexCobalt = Color(0xFF3A414D)
-val NodexIndigo = Color(0xFF3C3F4D)
-val NodexViolet = Color(0xFF433F4E)
-val NodexEmerald = Color(0xFF33473E)
-val NodexAmber = Color(0xFF4B4334)
-val NodexRose = Color(0xFF4F3439)
+// Balanced 80% Studio Palette — Comfortable Readability Without Harsh Neon
+val NodexCyan = Color(0xFF6A9FB5)
+val NodexCyanDim = Color(0xFF538194)
+val NodexCobalt = Color(0xFF6789BA)
+val NodexIndigo = Color(0xFF747BB8)
+val NodexViolet = Color(0xFF8678B8)
+val NodexEmerald = Color(0xFF589E82)
+val NodexAmber = Color(0xFFC29553)
+val NodexRose = Color(0xFFC26575)
 
-// Dimmed Dark IDE Surfaces (~75% dimmed)
-val ObsidianBg = Color(0xFF030406)
-val ObsidianSurface = Color(0xFF06080B)
-val ObsidianSurfaceElevated = Color(0xFF0A0D12)
-val ObsidianSurfaceBright = Color(0xFF0F131A)
-val ObsidianBorder = Color(0xFF171C24)
-val ObsidianTextPrimary = Color(0xFF78808B)
-val ObsidianTextSecondary = Color(0xFF4B525C)
+// Balanced Dark IDE Surfaces
+val ObsidianBg = Color(0xFF141820)
+val ObsidianSurface = Color(0xFF1B202B)
+val ObsidianSurfaceElevated = Color(0xFF232A38)
+val ObsidianSurfaceBright = Color(0xFF2C3445)
+val ObsidianBorder = Color(0xFF364156)
+val ObsidianTextPrimary = Color(0xFFD2D8E2)
+val ObsidianTextSecondary = Color(0xFF97A3B6)
 
-// Dimmed AMOLED Surfaces
+// AMOLED Surfaces
 val AmoledBg = Color(0xFF000000)
-val AmoledSurface = Color(0xFF040507)
-val AmoledSurfaceElevated = Color(0xFF080A0E)
+val AmoledSurface = Color(0xFF11151D)
+val AmoledSurfaceElevated = Color(0xFF191F2B)
 
-// Dimmed Light Studio Surfaces (~75% dimmed matte gray, zero glare)
-val StudioLightBg = Color(0xFF33373E)
-val StudioLightSurface = Color(0xFF3A3E46)
-val StudioLightElevated = Color(0xFF2E3238)
-val StudioLightBorder = Color(0xFF24282E)
-val StudioLightTextPrimary = Color(0xFF0E1014)
-val StudioLightTextSecondary = Color(0xFF1C2026)
+// Balanced ~80% Soft Paper Light Surfaces (Not Blinding White)
+val StudioLightBg = Color(0xFFD0D6E0)
+val StudioLightSurface = Color(0xFFDCE1EA)
+val StudioLightElevated = Color(0xFFC5CCD8)
+val StudioLightBorder = Color(0xFFAEB7C6)
+val StudioLightTextPrimary = Color(0xFF1A202B)
+val StudioLightTextSecondary = Color(0xFF465163)
 
-// Syntax Highlighting Semantic Tokens (Dimmed by ~75%, desaturated)
+// Syntax Highlighting Semantic Tokens (Balanced ~80% Readability)
 data class SyntaxPalette(
     val keyword: Color,
     val stringLiteral: Color,
@@ -49,27 +49,27 @@ data class SyntaxPalette(
 )
 
 val DarkSyntaxPalette = SyntaxPalette(
-    keyword = Color(0xFF5D5368),
-    stringLiteral = Color(0xFF465C58),
-    comment = Color(0xFF353B45),
-    typeName = Color(0xFF635945),
-    functionName = Color(0xFF49566B),
-    numberLiteral = Color(0xFF634D45),
-    annotation = Color(0xFF48575E),
-    operator = Color(0xFF4C5961),
-    gutterText = Color(0xFF2C313A),
-    currentLineBg = Color(0x10424952)
+    keyword = Color(0xFFB38FD4),
+    stringLiteral = Color(0xFF78B8AD),
+    comment = Color(0xFF6E7B8F),
+    typeName = Color(0xFFD1AE6B),
+    functionName = Color(0xFF7CA0D9),
+    numberLiteral = Color(0xFFD18A73),
+    annotation = Color(0xFF65B3C4),
+    operator = Color(0xFF7EB8CC),
+    gutterText = Color(0xFF5C6678),
+    currentLineBg = Color(0x186A9FB5)
 )
 
 val LightSyntaxPalette = SyntaxPalette(
-    keyword = Color(0xFF1D1826),
-    stringLiteral = Color(0xFF11211B),
-    comment = Color(0xFF242830),
-    typeName = Color(0xFF261E11),
-    functionName = Color(0xFF141D2B),
-    numberLiteral = Color(0xFF261414),
-    annotation = Color(0xFF121E24),
-    operator = Color(0xFF151F26),
-    gutterText = Color(0xFF242830),
-    currentLineBg = Color(0x12141D2B)
+    keyword = Color(0xFF5B359E),
+    stringLiteral = Color(0xFF1B5E4A),
+    comment = Color(0xFF5B6678),
+    typeName = Color(0xFF8A4B14),
+    functionName = Color(0xFF234D96),
+    numberLiteral = Color(0xFF9E2D2D),
+    annotation = Color(0xFF16687A),
+    operator = Color(0xFF1D5E82),
+    gutterText = Color(0xFF5B6678),
+    currentLineBg = Color(0x14234D96)
 )

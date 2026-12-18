@@ -28,128 +28,23 @@ class WorkspaceFileManager(private val context: Context) {
         get() = File(context.filesDir, "voice_notes").apply { mkdirs() }
 
     fun getWorkspaceDir(workspaceName: String): File {
-        val safeName = workspaceName.replace(Regex("[^a-zA-Z0-9._\\-]"), "_").ifBlank { "NodexKotlinApp" }
+        val safeName = workspaceName.replace(Regex("[^a-zA-Z0-9._\\-]"), "_").ifBlank { "Workspace" }
         return File(workspacesRoot, safeName).apply { mkdirs() }
     }
 
     fun listWorkspaces(): List<String> {
-        seedDefaultWorkspaceIfNeeded()
+        ensureEmptyWorkspaceIfNeeded()
         return workspacesRoot.listFiles()
             ?.filter { it.isDirectory && !it.name.startsWith(".") }
             ?.map { it.name }
             ?.sorted()
-            ?: listOf("NodexKotlinApp")
+            ?: listOf("Workspace")
     }
 
-    fun seedDefaultWorkspaceIfNeeded() {
-        val defaultDir = File(workspacesRoot, "NodexKotlinApp")
-        if (defaultDir.exists() && (defaultDir.listFiles()?.isNotEmpty() == true)) return
-        defaultDir.mkdirs()
-
-        val files = mapOf(
-            "app/src/main/java/com/traxxiontech/sample/MainActivity.kt" to """
-                package com.traxxiontech.sample
-
-                import android.os.Bundle
-                import androidx.activity.ComponentActivity
-                import androidx.activity.compose.setContent
-                import androidx.compose.material3.MaterialTheme
-                import androidx.compose.material3.Text
-
-                class MainActivity : ComponentActivity() {
-                    override fun onCreate(savedInstanceState: Bundle?) {
-                        super.onCreate(savedInstanceState)
-                        setContent {
-                            MaterialTheme {
-                                Text("Hello from Nodex Mobile IDE!")
-                            }
-                        }
-                    }
-                }
-            """.trimIndent(),
-            "app/build.gradle.kts" to """
-                plugins {
-                    id("com.android.application")
-                    id("org.jetbrains.kotlin.android")
-                }
-
-                android {
-                    namespace = "com.traxxiontech.sample"
-                    compileSdk = 35
-                    defaultConfig {
-                        applicationId = "com.traxxiontech.sample"
-                        minSdk = 26
-                        targetSdk = 35
-                        versionCode = 1
-                        versionName = "1.0.0"
-                    }
-                }
-            """.trimIndent(),
-            "web/index.html" to """
-                <!DOCTYPE html>
-                <html lang="en">
-                <head>
-                  <meta charset="UTF-8" />
-                  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                  <title>Nodex Live Preview</title>
-                  <style>
-                    body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; padding: 24px; }
-                    .card { background: #172033; border: 1px solid #26334d; border-radius: 16px; padding: 20px; }
-                    h1 { color: #00e5ff; margin-top: 0; }
-                    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #003b46; color: #b4f8ff; font-size: 12px; }
-                  </style>
-                </head>
-                <body>
-                  <div class="card">
-                    <span class="pill">Nodex Live HTML Engine</span>
-                    <h1>Write • Build • Debug • Create</h1>
-                    <p>Edit this HTML file in Nodex and see live updates instantly.</p>
-                  </div>
-                </body>
-                </html>
-            """.trimIndent(),
-            "scripts/analyze.py" to """
-                # Nodex Python Diagnostic Script
-                def summarize_project(name: str, files: int) -> str:
-                    return f"Workspace '{name}' contains {files} source files."
-
-                if __name__ == "__main__":
-                    print(summarize_project("NodexKotlinApp", 6))
-            """.trimIndent(),
-            "scripts/build_check.sh" to """
-                #!/bin/sh
-                echo "Running Nodex workspace preflight check..."
-                ls -la
-                echo "Preflight check complete."
-            """.trimIndent(),
-            "README.md" to """
-                # NodexKotlinApp
-
-                Starter multi-language workspace created by **Nodex** (*Traxxion Tech*).
-
-                ## Features Demonstrated
-                - Kotlin & Gradle Android project files
-                - Live HTML preview in `web/index.html`
-                - Python & Shell scripts in `scripts/`
-                - Automatic `.ndx.bak` backup snapshots on save
-
-                > Made in Zimbabwe
-            """.trimIndent(),
-            "config.json" to """
-                {
-                  "appName": "NodexKotlinApp",
-                  "version": "1.0.0",
-                  "author": "Vincent Ganiza",
-                  "company": "Traxxion Tech",
-                  "features": ["syntax-highlighting", "multi-split", "ai-studio"]
-                }
-            """.trimIndent()
-        )
-
-        files.forEach { (relPath, content) ->
-            val target = File(defaultDir, relPath)
-            target.parentFile?.mkdirs()
-            target.writeText(content)
+    private fun ensureEmptyWorkspaceIfNeeded() {
+        val existingDirs = workspacesRoot.listFiles()?.filter { it.isDirectory && !it.name.startsWith(".") }
+        if (existingDirs.isNullOrEmpty()) {
+            File(workspacesRoot, "Workspace").mkdirs()
         }
     }
 

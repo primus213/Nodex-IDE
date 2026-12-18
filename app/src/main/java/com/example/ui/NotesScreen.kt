@@ -666,7 +666,7 @@ private fun NoteEditorDetail(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(NodexCyan, Color(0xFF6B727D), NodexAmber, NodexRose, NodexEmerald).forEach { col ->
+                        listOf(NodexCyan, Color(0xFFD2D8E2), NodexAmber, NodexRose, NodexEmerald).forEach { col ->
                             Box(
                                 modifier = Modifier
                                     .size(48.dp)
@@ -692,7 +692,7 @@ private fun NoteEditorDetail(
                         .fillMaxWidth()
                         .height(300.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xFF040507))
+                        .background(Color(0xFF141820))
                         .pointerInput(brushColor, brushSize) {
                             detectDragGestures(
                                 onDragStart = { offset -> activePoints = listOf(offset.x to offset.y) },

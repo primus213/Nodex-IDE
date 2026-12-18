@@ -81,8 +81,8 @@ fun SplashLogoScreen(
         label = "logo_scale"
     )
     val glowAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.55f,
+        initialValue = 0.72f,
+        targetValue = 0.92f,
         animationSpec = infiniteRepeatable(
             animation = tween(1200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -107,7 +107,7 @@ fun SplashLogoScreen(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF020304), Color(0xFF05070B), Color(0xFF030406))
+                    listOf(Color(0xFF10141C), Color(0xFF171E2B), Color(0xFF141820))
                 )
             )
             .clickable { onFinished() }
@@ -132,8 +132,8 @@ fun SplashLogoScreen(
                         .alpha(glowAlpha)
                         .clip(RoundedCornerShape(34.dp))
                         .border(
-                            width = 1.dp,
-                            color = MaterialTheme.colorScheme.outline,
+                            width = 1.5.dp,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f),
                             shape = RoundedCornerShape(34.dp)
                         ),
                     contentAlignment = Alignment.Center
@@ -158,7 +158,7 @@ fun SplashLogoScreen(
                 Text(
                     text = stringResource(R.string.tagline),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(28.dp))
 
@@ -166,9 +166,9 @@ fun SplashLogoScreen(
                     progress = { progress },
                     modifier = Modifier
                         .width(220.dp)
-                        .height(4.dp)
+                        .height(5.dp)
                         .clip(CircleShape),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
                 Spacer(modifier = Modifier.height(10.dp))
@@ -219,7 +219,7 @@ fun SplashWhatsAppScreen(
             .fillMaxSize()
             .background(
                 Brush.radialGradient(
-                    listOf(Color(0xFF070A0F), Color(0xFF030406))
+                    listOf(Color(0xFF1A2230), Color(0xFF141820))
                 )
             )
             .systemBarsPadding()
@@ -245,13 +245,13 @@ fun SplashWhatsAppScreen(
                     modifier = Modifier
                         .size(72.dp)
                         .clip(CircleShape)
-                        .background(NodexEmerald.copy(alpha = 0.35f)),
+                        .background(NodexEmerald.copy(alpha = 0.25f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Forum,
                         contentDescription = "WhatsApp Community",
-                        tint = MaterialTheme.colorScheme.onSurface,
+                        tint = NodexEmerald,
                         modifier = Modifier.size(34.dp)
                     )
                 }

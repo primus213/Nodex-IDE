@@ -92,7 +92,7 @@ class NodexViewModel(
     }
 
     // Active Workspace & File System
-    private val _activeWorkspace = MutableStateFlow("NodexKotlinApp")
+    private val _activeWorkspace = MutableStateFlow("Workspace")
     val activeWorkspace: StateFlow<String> = _activeWorkspace.asStateFlow()
 
     private val _localWorkspaces = MutableStateFlow<List<String>>(emptyList())
@@ -196,13 +196,7 @@ class NodexViewModel(
     )
 
     init {
-        viewModelScope.launch {
-            localRepo.ensureDefaultDataSeeded()
-        }
         refreshWorkspacesAndFiles()
-        // Open starter file in Pane 0 and Pane 1 for immediate utility
-        openFileInPane("app/src/main/java/com/traxxiontech/sample/MainActivity.kt", paneIndex = 0)
-        openFileInPane("web/index.html", paneIndex = 1)
     }
 
     fun showStatus(msg: String) {

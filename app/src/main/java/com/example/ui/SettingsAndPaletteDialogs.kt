@@ -61,6 +61,7 @@ fun CommandPaletteDialog(
     onOpenFile: (String) -> Unit,
     onSetSplit: (SplitLayoutMode) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenTutorial: () -> Unit,
     onSwitchTab: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -74,6 +75,7 @@ fun CommandPaletteDialog(
         "Navigate: Files & Git" to { onSwitchTab(2) },
         "Navigate: AI Studio & Task Board" to { onSetSplit(SplitLayoutMode.SINGLE); onSwitchTab(3) },
         "Navigate: Terminal, Build & Extensions" to { onSwitchTab(4) },
+        "Help: Open App Card Tutorial" to { onOpenTutorial() },
         "Preferences: Open Nodex Settings" to { onOpenSettings() }
     )
 
@@ -131,6 +133,7 @@ fun SettingsDialog(
     viewModel: NodexViewModel,
     settings: NodexSettings,
     aiTestResult: String?,
+    onOpenTutorial: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -235,6 +238,9 @@ fun SettingsDialog(
 
                 HorizontalDivider()
                 Text("About Nodex", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                OutlinedButton(onClick = onOpenTutorial) {
+                    Text("Open App Card Tutorial")
+                }
                 Text("Nodex • Write • Build • Debug • Create", fontWeight = FontWeight.Bold)
                 Text("Developer: ${stringResource(R.string.developer_name)}", style = MaterialTheme.typography.bodySmall)
                 Text("Company: ${stringResource(R.string.company_name)}", style = MaterialTheme.typography.bodySmall)
