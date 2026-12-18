@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Nodex</string>
+    <string name="tagline">Write • Build • Debug • Create</string>
+    <string name="company_name">Traxxion Tech</string>
+    <string name="developer_name">Vincent Ganiza</string>
+    <string name="copyright_notice">© 2026 Vincent Ganiza. All Rights Reserved.</string>
+    <string name="made_in_zimbabwe">Made in Zimbabwe 🇿🇼</string>
+    <string name="powered_by">Powered by Traxxion Tech</string>
+    <string name="whatsapp_channel_url">https://whatsapp.com/channel/0029VbCF5WgC6ZvmFsYd9M3u</string>
+    <string name="website_url">https://traxxiontech.com</string>
+    <string name="support_url">https://support.stinger.co.zw</string>
+    <string name="support_email">ceo@stinger.co.zw</string>
+    <string name="github_url">https://github.com/LGT09</string>
+</resources>

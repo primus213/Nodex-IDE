@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "A user note supporting rich text, markdown, checklists, voice notes, and drawing notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note title." },
+        "content": { "type": "string", "description": "Note body or markdown text." },
+        "noteType": {
+          "type": "string",
+          "enum": ["RICH_TEXT", "MARKDOWN", "CHECKLIST", "VOICE", "DRAWING"],
+          "description": "Note format type."
+        },
+        "locked": { "type": "boolean", "description": "Whether the note is password/PIN protected." },
+        "pinHash": { "type": "string", "description": "SHA-256 hash of optional per-note PIN." },
+        "checklistItems": { "type": "array", "description": "Checklist line entries." },
+        "audioPath": { "type": "string", "description": "Relative local filename of recorded voice note." },
+        "drawingData": { "type": "string", "description": "Serialized vector stroke data for drawing notes." },
+        "tags": { "type": "array", "description": "Tags categorizing the note." },
+        "pinned": { "type": "boolean", "description": "Whether the note is pinned." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "content", "noteType", "locked", "pinned", "createdAt", "updatedAt"]
+    },
+    "TaskBoardItem": {
+      "title": "TaskBoardItem",
+      "description": "An AI Task Board card for project planning, bugs, milestones, and ideas.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "workspaceId": { "type": "string", "description": "Associated workspace identifier." },
+        "title": { "type": "string", "description": "Task title." },
+        "notes": { "type": "string", "description": "Detailed task notes." },
+        "column": {
+          "type": "string",
+          "enum": ["TODO", "IN_PROGRESS", "COMPLETED", "BUGS", "IDEAS", "MILESTONES"],
+          "description": "Kanban column."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+          "description": "Task priority."
+        },
+        "progress": { "type": "integer", "description": "Progress percentage 0..100." },
+        "completed": { "type": "boolean", "description": "Completion checkbox state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "workspaceId", "title", "notes", "column", "priority", "progress", "completed", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMemory": {
+      "title": "WorkspaceMemory",
+      "description": "Persistent AI Memory context for a project workspace.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "workspaceId": { "type": "string", "description": "Associated workspace identifier." },
+        "workspaceName": { "type": "string", "description": "Human-readable workspace name." },
+        "projectGoals": { "type": "string", "description": "Project goals." },
+        "completedTasks": { "type": "string", "description": "Summary of completed tasks." },
+        "pendingTasks": { "type": "string", "description": "Summary of pending tasks." },
+        "architectureNotes": { "type": "string", "description": "Architecture notes." },
+        "userInstructions": { "type": "string", "description": "User instructions for AI." },
+        "codingPreferences": { "type": "string", "description": "Coding style and preferences." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "workspaceId", "workspaceName", "projectGoals", "completedTasks", "pendingTasks", "architectureNotes", "userInstructions", "codingPreferences", "createdAt", "updatedAt"]
+    },
+    "ProjectWorkspace": {
+      "title": "ProjectWorkspace",
+      "description": "Developer project workspace metadata and Git configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Workspace display name." },
+        "projectType": {
+          "type": "string",
+          "enum": ["ANDROID", "GRADLE", "KOTLIN", "JAVA", "WEB", "PYTHON", "GENERAL"],
+          "description": "Workspace project template type."
+        },
+        "gitRemoteUrl": { "type": "string", "description": "Optional Git remote URL." },
+        "gitBranch": { "type": "string", "description": "Active Git branch." },
+        "description": { "type": "string", "description": "Workspace summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "name", "projectType", "gitBranch", "description", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "User-scoped notes collection."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskBoardItem" },
+      "description": "User-scoped AI Task Board items."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMemory" },
+      "description": "User-scoped AI Memory records per workspace."
+    },
+    "/users/{userId}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/ProjectWorkspace" },
+      "description": "User-scoped IDE project workspaces."
+    }
+  }
+}

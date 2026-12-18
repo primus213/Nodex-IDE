@@ -1,0 +1,6 @@
+{
+  "name": "Nodex",
+  "description": "Ultimate mobile IDE, notes studio, file manager, terminal, Git client, and AI development workspace by Traxxion Tech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
